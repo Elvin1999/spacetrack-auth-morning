@@ -43,8 +43,9 @@ export async function handle(
 
 export function assertOrigin(request: Request) {
   const allowedOrigin = process.env.APP_ORIGIN;
-
+  console.log("allowedOrigin",allowedOrigin);
   const origin = request.headers.get("origin");
+  console.log("origin",origin);
 
   if (!allowedOrigin || origin !== allowedOrigin) {
     throw new ApiError(403, "Invalid request origin");
